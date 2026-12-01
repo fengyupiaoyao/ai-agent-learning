@@ -1767,3 +1767,19 @@ Agent 准备调用模型
 - 实现 ResearchService 统一入口
 - 完成 6 项单元测试
 - 真实运行一次研究任务，检查计划和工具调用结果
+
+# Day 85
+
+## 证据汇总、引用溯源与研究报告生成
+
+- 创建 schemas.py，定义 Evidence、Source、ResearchReport 等数据模型
+- 实现 EvidenceExtractor，能够解析 Web Search 结果
+- 实现知识库结果解析，并保留 document_id、filename、page
+- 实现 EvidenceDeduplicator，能够去除重复证据
+- 实现 SourceTracker，生成 S1、S2 等引用编号
+- 实现 EvidenceAggregator，串联证据提取、去重和来源追踪
+- 实现 ReportGenerator，使用 with_structured_output 生成结构化报告
+- 实现 CitationManager，校验 Evidence ID 并渲染 Markdown 引用
+- 修改 ResearchService，串联 Day 84 和 Day 85
+- 编写单元测试，并通过 pytest
+- 实际运行 Research Agent，生成一份带来源的研究报告

@@ -33,7 +33,7 @@ class ResearchGraph:
         user_id: str,
     ):
         self.llm = ChatOpenAI(
-            model="qwen3.8-max",
+            model="qwen-max",
             api_key=os.environ["OPENAI_API_KEY"],
             base_url="https://ws-wopagvlf3afu5baf.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
             temperature=0,
@@ -156,6 +156,10 @@ class ResearchGraph:
 6. query 必须是可以直接执行的检索问题。
 7. 不要生成重复的研究步骤。
 8. 优先完成基础概念，再研究实现机制和实际应用。
+9. 请以 JSON 格式返回结果，确保结果符合 ResearchPlan 结构。
+10. 顶层 JSON 必须直接包含 goal 和 steps 两个字段，不要使用 ResearchPlan 作为外层字段名，也不要添加其他外层包装。
+11. steps 中每一项必须包含 step_id、task、tool 和 query 字段。
+12. step_id 必须是字符串，格式为 step_1、step_2 这样的形式，不要使用数字。
 """
 
         plan = planner.invoke(prompt)
