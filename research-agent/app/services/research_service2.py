@@ -1,3 +1,5 @@
+import asyncio
+
 from app.research.evidence_aggregator import (
     EvidenceAggregator,
 )
@@ -76,4 +78,44 @@ class ResearchService2:
             total_sources=len(
                 collection.sources
             ),
+        )
+
+    async def research_with_progress(
+        self,
+        question: str,
+        on_progress=None,
+        user_id: str = "system",
+    ) -> str:
+        async def report(
+            step: str,
+            progress: int,
+            message: str,
+        ):
+            if on_progress is not None:
+                await on_progress(
+                    step,
+                    progress,
+                    message,
+                )
+
+        await report(
+            "researching",
+            10,
+            "Agent 开始研究",
+        )
+
+        result = await asyncio.to_thread(
+            self.run,
+            question=question,
+            user_id=user_id,
+        )
+
+        await report(
+            "reporting",
+            90,
+            "研究报告已生成",
+        )
+
+        return result.model_dump_json(
+            indent=2,
         )

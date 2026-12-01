@@ -1783,3 +1783,36 @@ Agent 准备调用模型
 - 修改 ResearchService，串联 Day 84 和 Day 85
 - 编写单元测试，并通过 pytest
 - 实际运行 Research Agent，生成一份带来源的研究报告
+
+交付物	验收标准
+Evidence 模型	统一表示 Web 和知识库证据
+EvidenceAggregator	能整理多步骤搜索结果
+SourceTracker	能生成唯一来源编号
+ReportGenerator	能生成结构化研究报告
+CitationManager	能校验引用并输出 Markdown
+ResearchService	能返回完整研究报告
+单元测试	核心证据和引用逻辑测试通过
+
+今天真正需要掌握的核心能力：不是让 Agent 搜到更多资料，而是让 Agent 的每个重要结论都能够追溯到真实证据。
+
+# Day 86
+
+## 任务状态、流式进度与执行记录
+
+- 创建 app/tasks 模块和任务数据模型
+- 实现 TaskStatus 和 TaskEventType
+- 使用 SQLite 创建 tasks 表
+- 使用 SQLite 创建 task_events 表
+- 实现 TaskRepository 的创建、查询、更新功能
+- 实现 TaskManager 的任务生命周期管理
+- 将现有 ResearchService 接入任务管理模块
+- 在真实研究流程中报告进度事件
+- 实现 POST /api/tasks
+- 实现 GET /api/tasks
+- 实现 GET /api/tasks/{task_id}
+- 实现 SSE 事件接口
+- 实现 Last-Event-ID 断线恢复读取
+- 完成 SQLite Repository 单元测试
+- 完成端到端任务执行测试
+- 验证成功和失败两种任务状态
+- 验证服务重启后历史任务仍然存在
