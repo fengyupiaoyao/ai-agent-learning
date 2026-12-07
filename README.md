@@ -1816,3 +1816,37 @@ ResearchService	能返回完整研究报告
 - 完成端到端任务执行测试
 - 验证成功和失败两种任务状态
 - 验证服务重启后历史任务仍然存在
+
+# Day 87
+
+## 端到端测试、质量评估与回归
+### Research Agent 评估指标
+评估维度	评估内容	评价方式
+Retrieval Recall	是否找到了相关资料	自动计算
+Retrieval Precision	检索结果中相关资料占比	自动计算
+Evidence Coverage	重要结论是否有证据支持	规则 + 人工
+Answer Relevance	回答是否切题	LLM Judge
+Answer Correctness	回答是否符合参考事实	规则 + LLM Judge
+Citation Accuracy	引用是否真实存在	自动计算
+Citation Relevance	引用是否支持对应结论	规则 + 人工
+Task Success Rate	任务是否成功完成	自动计算
+Latency	完成任务耗时	自动计算
+
+- 建立 unit、integration、e2e 三层测试目录
+- 配置 pytest.ini 和测试标记
+- 建立 conftest.py 共享 Fixture
+- 完成 DocumentParser 单元测试
+- 完成 Retriever 单元测试
+- 完成 CitationManager 单元测试
+- 实现 Retrieval Recall@K 评估器
+- 实现 Retrieval Precision@K 评估器
+- 实现 Citation Validity 评估器
+- 实现 Answer Keyword Coverage 评估器
+- 建立 research_dataset.jsonl，至少包含 20 个用例
+- 完成 ResearchService 集成测试
+- 完成 TaskManager 成功和失败测试
+- 完成 Research Agent 端到端测试
+- 实现 Evaluation Runner 并生成 JSON 报告
+- 保存 Agent v1.0 基准评测结果
+- 实现 Agent 版本回归比较程序
+- 验证质量下降时评估程序能够返回非零退出码

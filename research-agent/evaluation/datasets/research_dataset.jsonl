@@ -1,0 +1,5 @@
+{"id":"case_001","question":"什么是 LangGraph？","expected_keywords":["StateGraph","Node","Edge","State"],"expected_source_ids":["doc_001"]}
+{"id":"case_002","question":"LangGraph 如何实现条件路由？","expected_keywords":["conditional","routing","edge"],"expected_source_ids":["doc_002"]}
+{"id":"case_003","question":"什么是 RAG？","expected_keywords":["Retrieval","Augmented","Generation"],"expected_source_ids":["doc_003"]}
+{"id":"case_004","question":"什么是 MCP？","expected_keywords":["Model Context Protocol","Client","Server","Tools"],"expected_source_ids":["doc_004"]}
+{"id":"case_005","question":"LangGraph 如何实现 Checkpoint？","expected_keywords":["Checkpoint","Persistence","State"],"expected_source_ids":["doc_005"]}
