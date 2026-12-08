@@ -1867,3 +1867,23 @@ Latency	完成任务耗时	自动计算
 - 已运行 50 次并发 API 查询测试
 - 已运行 pytest 完整测试集
 - 已整理性能、成本、安全与可靠性测试报告
+
+# Day 89
+
+## Docker 部署、README 与架构图
+
+- 已完善 Dockerfile，能够成功构建镜像
+- 已创建 .dockerignore，排除 .env 和无关文件
+- 已创建 .env.example，完成配置模板
+- 已创建 compose.yaml
+- 已配置容器端口、环境变量和数据 Volume
+- 已成功运行 docker compose up -d --build
+- 容器 Health Check 状态为 healthy
+- 已通过 Swagger 验证 API
+- 已验证 SSE 流式响应
+- 已验证 SQLite / Chroma 数据持久化
+- 已编写完整 README.md
+- 已绘制系统架构图
+- 已绘制 Agent 执行流程图
+- 已整理 Docker 部署命令和项目测试说明
+- 已验证干净环境下可以按照 README 启动项目
