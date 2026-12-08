@@ -20,3 +20,4 @@ __pycache__/
 .coverage
 
 experiments/results/
+chroma_db/
